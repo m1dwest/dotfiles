@@ -1,6 +1,6 @@
 vim.lsp.config("clangd", {
-	cmd = { "clangd-21", "--background-index", "--clang-tidy", "--fallback-style=google" },
-	filetypes = { "c", "cpp", "cc", "objc", "objcpp", "cuda" },
+	cmd = { "clangd", "--background-index", "--clang-tidy", "--fallback-style=google" },
+	filetypes = { "c", "cpp", "objc", "objcpp", "cuda" },
 	root_markers = {
 		".clangd",
 		".clang-tidy",
@@ -26,6 +26,31 @@ vim.lsp.config("lua_ls", {
 		".git",
 	},
 })
+
+vim.lsp.config("lemminx", {
+	cmd = { "lemminx" },
+	filetypes = { "xml", "xsd", "xsl", "xslt", "svg" },
+	root_markers = { ".git" },
+	settings = {
+		xml = {
+			server = {
+				workDir = "~/.cache/lemminx",
+			},
+			validation = {
+				enabled = true,
+				schema = {
+					enabled = "always",
+				},
+			},
+			format = {
+				enabled = true,
+				splitAttributes = false,
+			},
+		},
+	},
+})
+
+vim.lsp.enable("lemminx")
 
 vim.lsp.config("basedpyright-langserver", {
 	cmd = { "basedpyright-langserver", "--stdio" },
