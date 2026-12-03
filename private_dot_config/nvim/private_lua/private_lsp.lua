@@ -43,8 +43,8 @@ vim.lsp.config("lemminx", {
 				},
 			},
 			format = {
-				enabled = true,
-				splitAttributes = false,
+				-- enabled = true,
+				-- splitAttributes = false,
 			},
 		},
 	},
@@ -111,7 +111,7 @@ vim.lsp.config("yamlls", {
 		--- Since formatting is disabled by default if you check `client:supports_method('textDocument/formatting')`
 		--- during `LspAttach` it will return `false`. This hack sets the capability to `true` to facilitate
 		--- autocmd's which check this capability
-		client.server_capabilities.documentFormattingProvider = true
+		-- client.server_capabilities.documentFormattingProvider = true
 	end,
 })
 
