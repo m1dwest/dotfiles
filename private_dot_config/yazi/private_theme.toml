@@ -93,8 +93,9 @@ unset_alt  = { fg = "red", bg = "gray" }
 [indicator]
 parent  = { reversed = true }
 current = { reversed = true }
-preview = { underline = true }
+preview = { underline = false }
 padding = { open = "█", close = "█" }
+
 
 # : }}}
 
